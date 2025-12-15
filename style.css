@@ -1,0 +1,235 @@
+/* ===============================
+   GLOWTALK – GLOBALT OPPSETT
+   Endre farger, fonter og størrelser her
+   =============================== */
+
+:root {
+  /* 🔵 HOVEDFARGER */
+  --bg-main: #000000;
+  --bg-surface: #111111;
+  --bg-surface-light: #1a1a1a;
+
+  --accent-glow: #4f94f7; /* Glowtalk-blå */
+  --accent-glow-strong: #1d5ed1;
+
+  --text-main: #ffffff;
+  --text-muted: #bbbbbb;
+
+  /* 📐 STØRRELSER */
+  --bottom-nav-height: 70px;
+  --camera-button-size-mobile: 90px;
+  --camera-button-size-desktop: 110px;
+
+  --logo-size: 44px; /* 👈 ENDRE LOGO-STØRRELSE */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===============================
+   TOPP: LOGO / HEADER
+   =============================== */
+
+.logo {
+  position: absolute;
+  top: 35px;
+  left: 35px;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: 22px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===============================
+   KAMERA – HOVEDVISNING (index)
+   =============================== */
+
+.camera-view {
+  flex: 1;
+  width: 100%;
+  background: var(--bg-surface);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: calc(var(--bottom-nav-height) + 60px);
+}
+
+/* 🔄 BYTT KAMERA-KNAPP (front/bak) */
+.flip-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.flip-button:hover {
+  background: var(--accent-glow);
+  transform: rotate(90deg);
+}
+
+/* ===============================
+   📷 KAMERAKNAPP (CAPTURE)
+   =============================== */
+
+.camera-button {
+  width: var(--camera-button-size-mobile);
+  height: var(--camera-button-size-mobile);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow), var(--accent-glow-strong));
+  box-shadow: 0 0 18px rgba(79,148,247,0.9);
+  border: 4px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.camera-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 28px rgba(79,148,247,1);
+}
+
+/* 🔷 LOGO I MIDTEN AV KAMERAKNAPP */
+.camera-logo {
+  width: 36px; /* 👈 ENDRE LOGO I KNAPP */
+  height: 36px;
+  object-fit: contain;
+}
+
+/* ===============================
+   🎬 KAMERA-ANIMASJONER
+   =============================== */
+
+.camera-view.flip {
+  animation: flipCam 0.35s ease;
+}
+
+@keyframes flipCam {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(90deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+/* ===============================
+   ⬇️ BUNNMENY (Snap/Insta-stil)
+   =============================== */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--bottom-nav-height);
+  background: var(--bg-surface);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid #222;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bottom-nav span {
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.bottom-nav .active {
+  color: var(--accent-glow);
+}
+
+/* ===============================
+   💬 CHAT-SIDE (chat.html)
+   =============================== */
+
+/* 📜 CHATLISTE */
+.chat-list {
+  padding: 16px;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg-surface-light);
+  margin-bottom: 10px;
+}
+
+/* 👤 GLOWMO / AVATAR */
+.glowmo {
+  width: 48px; /* 👈 ENDRE STØRRELSE PÅ GLOWMO */
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.chat-text {
+  flex: 1;
+}
+
+.chat-name {
+  font-weight: 600;
+}
+
+.chat-preview {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   🖥️ DESKTOP TILPASNING
+   =============================== */
+
+@media (min-width: 900px) {
+  .camera-button {
+    width: var(--camera-button-size-desktop);
+    height: var(--camera-button-size-desktop);
+  }
+
+  .camera-logo {
+    width: 44px;
+    height: 44px;
+  }
+}
